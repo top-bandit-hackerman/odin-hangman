@@ -1,7 +1,9 @@
 GEM
   remote: https://rubygems.org/
   specs:
+    artii (2.1.2)
     ast (2.4.3)
+    colorize (1.1.0)
     json (3.3.2)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
@@ -54,10 +56,14 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  artii (>= 2.1)
+  colorize (>= 1.1)
   rubocop (>= 1.93)
 
 CHECKSUMS
+  artii (2.1.2) sha256=15410369690634fccf801fd95ae9762c3b2b7254e17a07e77a069e5cd292bc49
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
+  colorize (1.1.0) sha256=30b5237f0603f6662ab8d1fc2bd4a96142b806c6415d79e45ef5fdc6a0cfc837
   json (3.3.2) sha256=c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87

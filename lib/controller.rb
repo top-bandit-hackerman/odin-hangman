@@ -4,12 +4,13 @@ class Controller # rubocop:disable Style/Documentation
   def initialize
     @dictionary = []
     @secret_word = nil
+    @display = Display.new
   end
 
   def start_game
+    @display.show_logo
     load_dictionary
     select_secret_word
-    p @secret_word
   end
 
   def load_dictionary
