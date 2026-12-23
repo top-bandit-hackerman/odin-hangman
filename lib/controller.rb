@@ -22,6 +22,14 @@ class Controller # rubocop:disable Style/Documentation
     check_guess(guess)
   end
 
+  def check_guess(guess)
+    if @secret_word.include?(guess)
+      @correct_letters.push(guess)
+    else
+      @wrong_letters.push(guess)
+    end
+  end
+
   def update_display
     @display.show_secret_word_progress(@secret_word, @correct_letters)
     @display.draw_hangman(@wrong_letters.size)
