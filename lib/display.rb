@@ -1,62 +1,9 @@
-class Display
-  def initialize
+# frozen_string_literal: true
+
+class Display # rubocop:disable Style/Documentation
+  def initialize(hangman_stages)
     @artii = Artii::Base.new(font: 'doom')
-    @hangman_stages = ['
-  +---+
-  |   |
-  |
-  |
-  |
-  |
-============',
-                       '
-  +---+
-  |   |
-  |   O
-  |
-  |
-  |
-============',
-                       '
-  +---+
-  |   |
-  |   O
-  |   |
-  |
-  |
-============',
-                       '
-  +---+
-  |   |
-  |   O
-  |  /|
-  |
-  |
-============',
-                       '
-  +---+
-  |   |
-  |   O
-  |  /|\
-  |
-  |
-============',
-                       '
-  +---+
-  |   |
-  |   O
-  |  /|\
-  |  /
-  |
-============',
-                       '
-  +---+
-  |   |
-  |   O
-  |  /|\
-  |  / \
-  |
-============']
+    @hangman_stages = hangman_stages
   end
 
   def show_logo
@@ -69,7 +16,7 @@ class Display
     puts 'Secret word progress: '.colorize(:green)
     secret_word.each do |letter|
       if correct_letters.include?(letter)
-        print " #{letter} "
+        print " #{letter.colorize(:green)} "
       else
         print ' _ '
       end
@@ -107,5 +54,6 @@ class Display
       end
       puts
     end
+    print_delimiter
   end
 end

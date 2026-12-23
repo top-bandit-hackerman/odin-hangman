@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
 class Controller # rubocop:disable Style/Documentation
-  def initialize
+  def initialize(hangman_stages)
     @dictionary = []
     @secret_word = nil
     @correct_letters = []
     @wrong_letters = []
-    @display = Display.new
+    @display = Display.new(hangman_stages)
+    @player = Player.new
   end
 
   def start_game
@@ -17,6 +18,8 @@ class Controller # rubocop:disable Style/Documentation
 
   def run_game
     update_display
+    guess = @player.make_guess(@correct_letters, @wrong_letters)
+    check_guess(guess)
   end
 
   def update_display
