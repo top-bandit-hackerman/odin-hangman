@@ -23,6 +23,17 @@ class Controller # rubocop:disable Style/Documentation
       check_guess(guess)
       update_display
     end
+
+    declare_game_result
+  end
+
+  def declare_game_result
+    if @player.victory
+      @display.show_victory_msg
+    else
+      @display.show_defeat_msg
+      @display.show_secret_word(@secret_word)
+    end
   end
 
   def check_guess(guess)

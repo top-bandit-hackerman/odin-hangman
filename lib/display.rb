@@ -34,7 +34,7 @@ class Display # rubocop:disable Style/Documentation
   end
 
   def print_delimiter
-    puts '======================================'
+    puts '==================================================='
   end
 
   def draw_hangman(wrong_letters_count)
@@ -55,5 +55,32 @@ class Display # rubocop:disable Style/Documentation
       puts
     end
     print_delimiter
+  end
+
+  def show_victory_msg
+    victory_messages = [
+      '🏆 You did it! You’re a Hangman master! 💪',
+      '🏆 Fantastic! You’ve guessed it! 🎉',
+      '🏆 Victory! Well played! 🥳',
+      '🏆 Amazing! You cracked the code! 🤯',
+      '🏆 Congratulations! You won! 🏆'
+    ]
+    puts victory_messages.sample
+  end
+
+  def show_defeat_msg
+    defeat_messages = [
+      '💀 Game over! Better luck next time! 😔',
+      '💀 Oh no! You’ve been hanged! 😭',
+      '💀 The hangman got you this time! 😭',
+      '💀 That’s okay, you’ll get it next round! 💪',
+      '💀 Bro, you\'re hanging there in style! 💪'
+    ]
+    puts defeat_messages.sample
+    print_delimiter
+  end
+
+  def show_secret_word(secret_word)
+    puts "Secret word => #{secret_word.join.colorize(:green)}"
   end
 end
