@@ -1,57 +1,62 @@
 class Display
   def initialize
     @artii = Artii::Base.new(font: 'doom')
-    @hangman_stages = [
-      '   +----+
-          |    |
-               |
-               |
-               |
-               |
-         =========',
-      '   +----+
-          |    |
-          O    |
-               |
-               |
-               |
-         =========',
-      '   +----+
-          |    |
-          O    |
-          |    |
-               |
-               |
-         =========',
-      '   +----+
-          |    |
-          O    |
-         /|    |
-               |
-               |
-         =========',
-      '   +----+
-          |    |
-          O    |
-         /|\   |
-               |
-               |
-         =========',
-      '   +----+
-          |    |
-          O    |
-         /|\   |
-         /     |
-               |
-         =========',
-      '   +----+
-          |    |
-          O    |
-         /|\   |
-         / \   |
-               |
-         =========',
-            ]
+    @hangman_stages = ['
+  +---+
+  |   |
+      |
+      |
+      |
+      |
+=========',
+                       '
+  +---+
+  |   |
+  O   |
+      |
+      |
+      |
+=========',
+                       '
+  +---+
+  |   |
+  O   |
+  |   |
+      |
+      |
+=========',
+                       '
+  +---+
+  |   |
+  O   |
+ /|   |
+      |
+      |
+=========',
+                       '
+  +---+
+  |   |
+  O   |
+ /|\  |
+      |
+      |
+=========',
+                       '
+  +---+
+  |   |
+  O   |
+ /|\  |
+ /    |
+      |
+=========',
+                       '
+  +---+
+  |   |
+  O   |
+ /|\  |
+ / \  |
+      |
+=========']
   end
 
   def show_logo
@@ -61,7 +66,7 @@ class Display
   end
 
   def show_secret_word_progress(secret_word, correct_letters)
-    print 'Secret word progress => '.colorize(:green)
+    puts 'Secret word progress: '.colorize(:green)
     secret_word.each do |letter|
       if correct_letters.include?(letter)
         print " #{letter} "
@@ -69,14 +74,16 @@ class Display
         print ' _ '
       end
     end
+    puts
     print_delimiter
   end
 
   def print_delimiter
-    puts
-    puts '========================================'
+    puts '======================================'
   end
 
-  def draw_hangman
+  def draw_hangman(wrong_letters_count)
+    puts @hangman_stages[wrong_letters_count]
+    print_delimiter
   end
 end

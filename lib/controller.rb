@@ -22,7 +22,7 @@ class Controller # rubocop:disable Style/Documentation
 
   def update_display
     @display.show_secret_word_progress(@secret_word, @correct_letters)
-    # @display.draw_hangman
+    @display.draw_hangman(@wrong_letters.size)
   end
 
   def load_dictionary
