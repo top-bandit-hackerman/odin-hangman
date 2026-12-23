@@ -4,59 +4,59 @@ class Display
     @hangman_stages = ['
   +---+
   |   |
-      |
-      |
-      |
-      |
-=========',
+  |
+  |
+  |
+  |
+============',
                        '
   +---+
   |   |
-  O   |
-      |
-      |
-      |
-=========',
+  |   O
+  |
+  |
+  |
+============',
                        '
   +---+
   |   |
-  O   |
+  |   O
   |   |
-      |
-      |
-=========',
+  |
+  |
+============',
                        '
   +---+
   |   |
-  O   |
- /|   |
-      |
-      |
-=========',
+  |   O
+  |  /|
+  |
+  |
+============',
                        '
   +---+
   |   |
-  O   |
- /|\  |
-      |
-      |
-=========',
+  |   O
+  |  /|\
+  |
+  |
+============',
                        '
   +---+
   |   |
-  O   |
- /|\  |
- /    |
-      |
-=========',
+  |   O
+  |  /|\
+  |  /
+  |
+============',
                        '
   +---+
   |   |
-  O   |
- /|\  |
- / \  |
-      |
-=========']
+  |   O
+  |  /|\
+  |  / \
+  |
+============']
   end
 
   def show_logo
@@ -78,12 +78,20 @@ class Display
     print_delimiter
   end
 
+  def show_lives(wrong_letters_count)
+    (6 - wrong_letters_count).times do
+      print '❤️'
+    end
+    puts
+    print_delimiter
+  end
+
   def print_delimiter
     puts '======================================'
   end
 
   def draw_hangman(wrong_letters_count)
     puts @hangman_stages[wrong_letters_count]
-    print_delimiter
+    # print_delimiter
   end
 end
