@@ -6,7 +6,6 @@ class Controller # rubocop:disable Style/Documentation
     @secret_word = nil
     @correct_letters = []
     @wrong_letters = []
-    @available_letters = ('a'..'z').to_a
     @display = Display.new
   end
 
@@ -24,6 +23,7 @@ class Controller # rubocop:disable Style/Documentation
     @display.show_secret_word_progress(@secret_word, @correct_letters)
     @display.draw_hangman(@wrong_letters.size)
     @display.show_lives(@wrong_letters.size)
+    @display.show_letters(@correct_letters, @wrong_letters)
   end
 
   def load_dictionary
