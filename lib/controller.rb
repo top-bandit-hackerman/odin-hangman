@@ -4,6 +4,9 @@ class Controller # rubocop:disable Style/Documentation
   def initialize
     @dictionary = []
     @secret_word = nil
+    @correct_letters = []
+    @wrong_letters = []
+    @available_letters = ('a'..'z').to_a
     @display = Display.new
   end
 
@@ -11,6 +14,15 @@ class Controller # rubocop:disable Style/Documentation
     @display.show_logo
     load_dictionary
     select_secret_word
+  end
+
+  def run_game
+    update_display
+  end
+
+  def update_display
+    @display.show_secret_word_progress(@secret_word, @correct_letters)
+    # @display.draw_hangman
   end
 
   def load_dictionary
@@ -23,6 +35,6 @@ class Controller # rubocop:disable Style/Documentation
   end
 
   def select_secret_word
-    @secret_word = @dictionary.sample
+    @secret_word = @dictionary.sample.split('')
   end
 end

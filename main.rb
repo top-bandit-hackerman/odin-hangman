@@ -8,3 +8,4 @@ require_relative 'lib/display'
 
 hangman = Controller.new
 hangman.start_game
+hangman.run_game
