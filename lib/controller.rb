@@ -18,8 +18,11 @@ class Controller # rubocop:disable Style/Documentation
 
   def run_game
     update_display
-    guess = @player.make_guess(@correct_letters, @wrong_letters)
-    check_guess(guess)
+    until check_game_over
+      guess = @player.make_guess(@correct_letters, @wrong_letters)
+      check_guess(guess)
+      update_display
+    end
   end
 
   def check_guess(guess)
@@ -30,7 +33,23 @@ class Controller # rubocop:disable Style/Documentation
     end
   end
 
+  def check_game_over
+    check_defeat
+    check_victory
+
+    @player.victory || @player.defeat
+  end
+
+  def check_defeat
+    @player.defeat = (6 - @wrong_letters.size <= 0)
+  end
+
+  def check_victory
+    @player.victory = (@secret_word.uniq.tally == @correct_letters.uniq.tally)
+  end
+
   def update_display
+    system('clear')
     @display.show_secret_word_progress(@secret_word, @correct_letters)
     @display.draw_hangman(@wrong_letters.size)
     @display.show_lives(@wrong_letters.size)
