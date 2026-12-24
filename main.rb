@@ -10,5 +10,5 @@ require_relative 'lib/hangman_stages'
 require_relative 'lib/player'
 
 hangman = Controller.new(HANGMAN_STAGES)
-hangman.start_game
+hangman.setup_game
 hangman.run_game

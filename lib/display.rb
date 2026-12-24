@@ -7,9 +7,17 @@ class Display # rubocop:disable Style/Documentation
   end
 
   def show_logo
+    system('clear')
     puts @artii.asciify('HANGMAN').colorize(:green)
     sleep(1)
     system('clear')
+  end
+
+  def show_new_game_msg
+    puts 'Starting new game...'
+    sleep(1)
+    puts 'Selecting random secret word...'
+    sleep(1)
   end
 
   def show_secret_word_progress(secret_word, correct_letters)

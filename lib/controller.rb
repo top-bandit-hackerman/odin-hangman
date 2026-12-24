@@ -11,8 +11,23 @@ class Controller # rubocop:disable Style/Documentation
     @player = Player.new
   end
 
-  def start_game
+  def setup_game
+    player_input = nil
+    until %w[load new].include?(player_input)
+      puts "Type #{'load'.colorize(:green)} to load saved game or #{'new'.colorize(:green)} to start new game"
+      player_input = gets.chomp.downcase
+    end
+
+    if player_input == 'load'
+      load_game
+    else
+      start_new_game
+    end
+  end
+
+  def start_new_game
     @display.show_logo
+    @display.show_new_game_msg
     load_dictionary
     select_secret_word
   end
