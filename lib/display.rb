@@ -20,6 +20,16 @@ class Display # rubocop:disable Style/Documentation
     sleep(1)
   end
 
+  def show_load_game_msg
+    puts 'Loading saved game...'
+    sleep(1)
+  end
+
+  def show_error_load_msg
+    puts 'No saved game. Starting new game...'
+    sleep(1)
+  end
+
   def show_secret_word_progress(secret_word, correct_letters)
     puts 'Secret word progress: '.colorize(:green)
     secret_word.each do |letter|
