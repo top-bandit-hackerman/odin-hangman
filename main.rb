@@ -2,6 +2,7 @@
 
 require 'artii'
 require 'colorize'
+require 'json'
 
 require_relative 'lib/controller'
 require_relative 'lib/display'

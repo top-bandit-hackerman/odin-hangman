@@ -2,6 +2,7 @@
 
 class Controller # rubocop:disable Style/Documentation
   def initialize(hangman_stages)
+    @game_over = false
     @dictionary = []
     @secret_word = nil
     @correct_letters = []
@@ -18,21 +19,42 @@ class Controller # rubocop:disable Style/Documentation
 
   def run_game
     update_display
-    until check_game_over
-      guess = @player.make_guess(@correct_letters, @wrong_letters)
-      check_guess(guess)
-      update_display
+    until @game_over
+      decision = @player.make_decision(@correct_letters, @wrong_letters)
+      process_player_decision(decision)
     end
 
     declare_game_result
   end
 
+  def save_game
+    @game_over = true
+    data = {
+      correct_letters: @correct_letters,
+      wrong_letters: @wrong_letters,
+      secret_word: @secret_word
+    }
+    File.write('save.json', data.to_json)
+  end
+
+  def process_player_decision(decision)
+    if decision == 'save'
+      save_game
+    else
+      check_guess(decision)
+      check_game_over
+      update_display
+    end
+  end
+
   def declare_game_result
     if @player.victory
       @display.show_victory_msg
-    else
+    elsif @player.defeat
       @display.show_defeat_msg
       @display.show_secret_word(@secret_word)
+    else
+      puts 'Game was saved and terminated. See you next time'
     end
   end
 
@@ -48,15 +70,17 @@ class Controller # rubocop:disable Style/Documentation
     check_defeat
     check_victory
 
-    @player.victory || @player.defeat
+    @game_over = @player.victory || @player.defeat
   end
 
   def check_defeat
-    @player.defeat = (6 - @wrong_letters.size <= 0)
+    defeat = (6 - @wrong_letters.size <= 0)
+    @player.defeat = defeat
   end
 
   def check_victory
-    @player.victory = (@secret_word.uniq.tally == @correct_letters.uniq.tally)
+    victory = @secret_word.uniq.tally == @correct_letters.uniq.tally
+    @player.victory = victory
   end
 
   def update_display

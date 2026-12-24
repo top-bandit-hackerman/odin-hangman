@@ -9,15 +9,13 @@ class Player # rubocop:disable Style/Documentation
     @defeat = false
   end
 
-  def make_guess(correct_letters, wrong_letters)
+  def make_decision(correct_letters, wrong_letters)
     available_letters = available_letters(correct_letters, wrong_letters)
-
     player_input = nil
-    until available_letters.include?(player_input)
-      puts 'Enter one letter:'
+    until player_input == 'save' || available_letters.include?(player_input)
+      puts "Enter one letter:                 type #{'save'.colorize(:green)} to save your game"
       player_input = gets.chomp.downcase
     end
-
     player_input
   end
 
