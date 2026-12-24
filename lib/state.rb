@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class State # rubocop:disable Style/Documentation
-  attr_accessor :game_over, :secret_word, :correct_letters, :wrong_letters, :player
+  attr_accessor :game_over, :secret_word, :correct_letters, :wrong_letters, :player, :play_again
 
   def initialize
     @dictionary = []
@@ -11,10 +11,22 @@ class State # rubocop:disable Style/Documentation
     @wrong_letters = []
     @player = Player.new
     @display = Display.new(HANGMAN_STAGES)
+    @play_again = true
+  end
+
+  def reset_state
+    load_dictionary
+    @game_over = false
+    @secret_word = select_secret_word
+    @correct_letters = []
+    @wrong_letters = []
+    @player.defeat = false
+    @player.victory = false
   end
 
   def save_game
     @game_over = true
+    @play_again = false
     save = {
       correct_letters: @correct_letters,
       wrong_letters: @wrong_letters,
@@ -33,6 +45,10 @@ class State # rubocop:disable Style/Documentation
 
     @display.show_logo
     @display.show_load_game_msg
+  end
+
+  def delete_save
+    File.delete('save.json') if File.exist?('save.json')
   end
 
   def load_dictionary

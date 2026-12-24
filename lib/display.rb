@@ -14,6 +14,7 @@ class Display # rubocop:disable Style/Documentation
   end
 
   def show_new_game_msg
+    system('clear')
     puts 'Starting new game...'
     sleep(1)
     puts 'Selecting random secret word...'
@@ -21,6 +22,7 @@ class Display # rubocop:disable Style/Documentation
   end
 
   def show_load_game_msg
+    system('clear')
     puts 'Loading saved game...'
     sleep(1)
   end

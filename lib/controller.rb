@@ -4,6 +4,38 @@ class Controller # rubocop:disable Style/Documentation
   def initialize(hangman_stages)
     @display = Display.new(hangman_stages)
     @state = State.new
+    @result_checker = ResultChecker.new(@state)
+  end
+
+  def run_games
+    while @state.play_again
+      # system('clear')
+      run_game
+
+      next unless @state.play_again
+
+      prompt_play_again
+      break unless @state.play_again
+
+      restart_game
+    end
+  end
+
+  def restart_game
+    @state.delete_save
+    @display.show_new_game_msg
+    @state.reset_state
+  end
+
+  def prompt_play_again
+    user_input = nil
+    puts "\n\n"
+    until %w[y n].include?(user_input)
+      puts 'Want to play again? Enter (y)es or (n)o'
+      user_input = gets.chomp.downcase
+    end
+
+    @state.play_again = user_input == 'y'
   end
 
   def setup_game(game_mode)
@@ -29,6 +61,7 @@ class Controller # rubocop:disable Style/Documentation
   end
 
   def start_new_game
+    @state.delete_save
     @display.show_logo
     @display.show_new_game_msg
     @state.load_dictionary
@@ -47,7 +80,7 @@ class Controller # rubocop:disable Style/Documentation
 
   def run_turn(guess)
     check_guess(guess)
-    check_game_over
+    @result_checker.check_game_over
     update_display
   end
 
@@ -76,23 +109,6 @@ class Controller # rubocop:disable Style/Documentation
     else
       @state.wrong_letters.push(guess)
     end
-  end
-
-  def check_game_over
-    check_defeat
-    check_victory
-
-    @state.game_over = @state.player.victory || @state.player.defeat
-  end
-
-  def check_defeat
-    defeat = (6 - @state.wrong_letters.size <= 0)
-    @state.player.defeat = defeat
-  end
-
-  def check_victory
-    victory = @state.secret_word.uniq.tally == @state.correct_letters.uniq.tally
-    @state.player.victory = victory
   end
 
   def update_display
