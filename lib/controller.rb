@@ -9,7 +9,6 @@ class Controller # rubocop:disable Style/Documentation
 
   def run_games
     while @state.play_again
-      # system('clear')
       run_game
 
       next unless @state.play_again

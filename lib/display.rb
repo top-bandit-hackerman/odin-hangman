@@ -66,15 +66,17 @@ class Display # rubocop:disable Style/Documentation
     available_letters = ('a'..'z').to_a
     first_row = available_letters.take(13)
     second_row = available_letters.drop(13)
-    [first_row, second_row].each do |row|
-      row.each do |letter|
-        letter = letter.colorize(:red) if wrong_letters.include?(letter)
-        letter = letter.colorize(:green) if correct_letters.include?(letter)
-        print "| #{letter} "
-      end
-      puts
-    end
+    [first_row, second_row].each { |row| print_letter_row(row, correct_letters, wrong_letters) }
     print_delimiter
+  end
+
+  def print_letter_row(row, correct_letters, wrong_letters)
+    row.each do |letter|
+      letter = letter.colorize(:red) if wrong_letters.include?(letter)
+      letter = letter.colorize(:green) if correct_letters.include?(letter)
+      print "| #{letter} "
+    end
+    puts
   end
 
   def show_victory_msg
